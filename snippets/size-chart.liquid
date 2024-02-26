@@ -1,0 +1,58 @@
+{%- comment -%}
+  Renders a "Size guide" button and a <dialog> with the chart.
+  Reads product.metafields.custom.size_chart (metaobject reference).
+{%- endcomment -%}
+{%- assign chart = product.metafields.custom.size_chart.value -%}
+{%- if chart -%}
+  {{ 'size-chart.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'size-chart.js' | asset_url }}" defer></script>
+
+  <button type="button" class="size-chart__trigger" data-size-chart-open="SizeChart-{{ product.id }}">
+    {{ label | default: 'Size guide' }}
+  </button>
+
+  <dialog class="size-chart" id="SizeChart-{{ product.id }}" aria-labelledby="SizeChartTitle-{{ product.id }}">
+    <div class="size-chart__inner">
+      <header class="size-chart__header">
+        <h2 id="SizeChartTitle-{{ product.id }}">{{ chart.title | default: 'Size guide' }}</h2>
+        <button type="button" class="size-chart__close" data-size-chart-close aria-label="Close">&times;</button>
+      </header>
+
+      {%- liquid
+        assign tab = '	'
+        assign raw = chart.rows.value | replace: tab, '|' | strip
+        assign lines = raw | newline_to_br | split: '<br />'
+      -%}
+
+      <div class="size-chart__scroll">
+        <table>
+          {%- for line in lines -%}
+            {%- assign cells = line | strip | split: '|' -%}
+            {%- if cells.size == 0 -%}{%- continue -%}{%- endif -%}
+            {%- if forloop.first -%}
+              <thead><tr>
+                {%- for cell in cells -%}<th scope="col">{{ cell | strip | escape }}</th>{%- endfor -%}
+              </tr></thead><tbody>
+            {%- else -%}
+              <tr>
+                {%- for cell in cells -%}
+                  {%- if forloop.first -%}<th scope="row">{{ cell | strip | escape }}</th>
+                  {%- else -%}<td>{{ cell | strip | escape }}</td>{%- endif -%}
+                {%- endfor -%}
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      {%- if chart.unit_note != blank -%}
+        <p class="size-chart__note">{{ chart.unit_note }}</p>
+      {%- endif -%}
+
+      {%- if chart.image != blank -%}
+        {{ chart.image.value | image_url: width: 800 | image_tag: loading: 'lazy', class: 'size-chart__image', alt: 'How to measure' }}
+      {%- endif -%}
+    </div>
+  </dialog>
+{%- endif -%}
