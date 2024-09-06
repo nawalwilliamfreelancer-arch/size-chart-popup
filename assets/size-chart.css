@@ -1,0 +1,25 @@
+.size-chart__trigger {
+  background: none; border: 0; padding: 0;
+  text-decoration: underline; cursor: pointer; font: inherit;
+}
+
+.size-chart {
+  width: min(640px, calc(100% - 2rem));
+  max-height: 85vh;
+  padding: 0; border: 0; border-radius: 6px;
+}
+.size-chart::backdrop { background: rgba(0, 0, 0, 0.45); }
+.size-chart__inner { padding: 1.25rem 1.5rem 1.5rem; }
+
+.size-chart__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.size-chart__header h2 { margin: 0; font-size: 1.15rem; }
+.size-chart__close { background: none; border: 0; font-size: 1.6rem; cursor: pointer; }
+
+.size-chart__scroll { overflow-x: auto; }
+.size-chart table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.size-chart th, .size-chart td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #eee; text-align: center; white-space: nowrap; }
+.size-chart thead th { background: #f6f6f6; font-weight: 600; }
+.size-chart tbody th { text-align: left; font-weight: 600; }
+
+.size-chart__note { margin: 0.75rem 0 0; font-size: 0.8rem; color: #666; }
+.size-chart__image { display: block; max-width: 100%; height: auto; margin-top: 1rem; }
