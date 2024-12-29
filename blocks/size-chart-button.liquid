@@ -1,0 +1,11 @@
+{% render 'size-chart', product: closest.product, label: block.settings.label %}
+
+{% schema %}
+{
+  "name": "Size chart",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Button label", "default": "Size guide" }
+  ],
+  "presets": [{ "name": "Size chart" }]
+}
+{% endschema %}
